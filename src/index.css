@@ -1,0 +1,171 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── CSS Variables ─────────────────────────────────── */
+:root {
+  --gold: #F5A623;
+  --gold-dim: rgba(245, 166, 35, 0.15);
+}
+
+/* Dark mode (default) */
+.dark {
+  --bg:        #0a0a0a;
+  --bg-card:   #111111;
+  --bg-nav:    rgba(10, 10, 10, 0.85);
+  --border:    #1f1f1f;
+  --text:      #e8e8e8;
+  --text-muted:#888888;
+  --text-dim:  #555555;
+}
+
+/* Light mode */
+.light {
+  --bg:        #fafaf8;
+  --bg-card:   #ffffff;
+  --bg-nav:    rgba(250, 250, 248, 0.85);
+  --border:    #e5e5e5;
+  --text:      #111111;
+  --text-muted:#555555;
+  --text-dim:  #aaaaaa;
+}
+
+/* ─── Base ──────────────────────────────────────────── */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  font-family: "Inter", sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ─── Selection ─────────────────────────────────────── */
+::selection {
+  background: var(--gold);
+  color: #000;
+}
+
+/* ─── Scrollbar ─────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 5px;
+}
+::-webkit-scrollbar-track {
+  background: var(--bg);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--gold);
+  border-radius: 9999px;
+}
+
+/* ─── Dot pattern (hero background) ─────────────────── */
+.dot-pattern {
+  background-image: radial-gradient(var(--text-dim) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Gold underline utility ────────────────────────── */
+.gold-underline {
+  position: relative;
+  display: inline-block;
+}
+.gold-underline::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  width: 100%;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.3s ease;
+}
+.gold-underline:hover::after {
+  transform: scaleX(1);
+}
+
+/* ─── Section heading style ─────────────────────────── */
+.section-heading {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 0.4rem;
+}
+.section-heading span {
+  color: var(--gold);
+}
+
+/* ─── Card base ─────────────────────────────────────── */
+.card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px rgba(245, 166, 35, 0.08);
+}
+
+/* ─── Gold pill badge ────────────────────────────────── */
+.badge {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 9999px;
+  font-size: 0.72rem;
+  font-weight: 500;
+  background: var(--gold-dim);
+  color: var(--gold);
+  border: 1px solid transparent;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+  letter-spacing: 0.02em;
+}
+.badge:hover {
+  border-color: var(--gold);
+  transform: scale(1.05);
+}
+
+/* ─── Button styles ──────────────────────────────────── */
+.btn-primary {
+  background: var(--gold);
+  color: #000;
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: opacity 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-primary:hover {
+  opacity: 0.88;
+  transform: translateY(-2px);
+}
+
+.btn-outline {
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  font-weight: 600;
+  padding: 0.65rem 1.5rem;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+.btn-outline:hover {
+  background: var(--gold-dim);
+  transform: translateY(-2px);
+}
